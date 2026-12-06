@@ -50,8 +50,19 @@
 </div></nav>
 
 <main id="inicio">
+<section class="hero2" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Verificado con fuentes oficiales</p>
+    <h1 id="h1">Lo que cambia en Canadá, explicado <em>sin ruido.</em></h1>
+    <p class="sub">Cambios migratorios, vida diaria y dinero. Cada guía lleva su fuente oficial y la fecha de revisión.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#portada">Leer lo último <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+      <a class="btn ghost" href="ayuda-gratuita.html"><svg class="i" aria-hidden="true"><use href="icons.svg#life-buoy"/></svg> Ayuda gratuita</a>
+    </div>
+  </div>
+</section>
 <div class="wrap">
-  <div class="front">
+  <div class="front" id="portada">
     <article class="lead">
       <a class="cover" href="guias/entrada-expres-3-noviembre-2026.html" aria-hidden="true" tabindex="-1">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="48" stroke-width="1"/><circle cx="50" cy="50" r="36" stroke-width="1"/><circle cx="50" cy="50" r="22" stroke-width="1"/><line x1="2" y1="50" x2="98" y2="50" stroke-width="1"/><line x1="50" y1="2" x2="50" y2="98" stroke-width="1"/></svg>
@@ -84,45 +95,49 @@
     <p class="sres" id="sres" aria-live="polite"></p>
   </div>
 
-  <section class="block" id="inmigracion">
-    <h3><a href="#inmigracion"><span class="chip "><svg class="i" aria-hidden="true"><use href="icons.svg#globe"/></svg></span>Inmigración</a></h3>
-    <div class="grid">
-      <p class="lead-p">Entrada Exprés, permisos de trabajo y estudio, plazos y tarifas. Qué cambió, a quién afecta y qué conviene revisar, siempre con el enlace a la página oficial.</p>
-      <div>
+  <section class="bento" aria-label="Temas">
+    <article class="tile span7" id="inmigracion">
+      <span class="chip"><svg class="i" aria-hidden="true"><use href="icons.svg#globe"/></svg></span>
+      <h3>Inmigración</h3>
+      <p>Entrada Exprés, permisos de trabajo y estudio, plazos y tarifas. Qué cambió, a quién afecta y qué conviene revisar, siempre con el enlace a la página oficial.</p>
+      <div class="list">
         <div class="item" data-for="emigrar trabajo"><a href="guias/entrada-expres-3-noviembre-2026.html">Express Entry: qué cambió el 3 de noviembre de 2026</a><span class="tag ok">Disponible</span></div>
         <div class="item soon" data-for="emigrar trabajo"><a>Nuevas tarifas migratorias</a><span class="tag">En preparación</span></div>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="quebec">
-    <h3><a href="#quebec"><span class="chip "><svg class="i" aria-hidden="true"><use href="icons.svg#map-pin"/></svg></span>Vivir en Quebec</a></h3>
-    <div class="grid">
-      <p class="lead-p">Seguro de salud, número de seguro social, banco, francés gratis y vivienda: la vida de todos los días, paso a paso.</p>
-      <div>
+    </article>
+    <article class="tile span5" id="quebec">
+      <span class="chip"><svg class="i" aria-hidden="true"><use href="icons.svg#map-pin"/></svg></span>
+      <h3>Vivir en Quebec</h3>
+      <p>Seguro de salud, número de seguro social, banco, francés gratis y vivienda, paso a paso.</p>
+      <div class="list">
         <div class="item" data-for="emigrar vivo"><a href="guias/primer-mes-quebec.html">Tu primer mes en Quebec: ruta y preguntas frecuentes</a><span class="tag ok">Disponible</span></div>
         <div class="item soon" data-for="emigrar vivo"><a>Cursos de francés gratuitos: cómo inscribirte</a><span class="tag">En preparación</span></div>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="dinero">
-    <h3><a href="#dinero"><span class="chip red"><svg class="i" aria-hidden="true"><use href="icons.svg#banknote"/></svg></span>Dinero y vivienda</a></h3>
-    <div class="grid">
-      <p class="lead-p">Alzas de arriendo, costo de vida y noticias económicas del día, con el porqué detrás de cada cifra.</p>
-      <div>
+    </article>
+    <article class="tile span5" id="dinero">
+      <span class="chip red"><svg class="i" aria-hidden="true"><use href="icons.svg#banknote"/></svg></span>
+      <h3>Dinero y vivienda</h3>
+      <p>Alzas de arriendo, costo de vida y el porqué detrás de cada cifra.</p>
+      <div class="list">
         <div class="item soon" data-for="vivo dinero"><a>Aumento de arriendo en Quebec: cómo responder</a><span class="tag">En preparación</span></div>
         <div class="item soon" data-for="vivo dinero"><a>Cómo construir historial de crédito desde cero</a><span class="tag">En preparación</span></div>
       </div>
-    </div>
+    </article>
+    <article class="tile span7 dark" id="ayuda">
+      <span class="chip red"><svg class="i" aria-hidden="true"><use href="icons.svg#life-buoy"/></svg></span>
+      <h3>Ayuda gratuita para recién llegados</h3>
+      <p>Servicios del gobierno y de organizaciones comunitarias que no cuestan nada, y cómo evitar a falsos consultores.</p>
+      <div class="pills"><span>Línea 211 · 24 horas</span><span>+150 idiomas</span><span>Fuentes oficiales</span></div>
+      <a class="btn light" href="ayuda-gratuita.html">Ver el directorio <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+    </article>
   </section>
 
   <section class="facts" id="datos">
     <h3>Datos clave, con su fuente</h3>
     <ul>
-      <li><strong>3 meses</strong><span>Espera máxima de la RAMQ para quienes llegan de otro país.</span><a href="https://www.ramq.gouv.qc.ca/en/definition/waiting-period">RAMQ</a></li>
-      <li><strong>3,1 %</strong><span>Porcentaje base del TAL para el arriendo en 2026, frente a 4,5 % en 2025.</span><a href="https://www.tal.gouv.qc.ca/en/renewal-of-the-lease-and-fixing-of-rent/applicable-percentages-to-the-criteria-for-the-fixing-of-rent">Tribunal administratif du logement</a></li>
-      <li><strong>150 / 140</strong><span>Tope de puntos del nuevo factor de Express Entry, sin o con pareja acompañante.</span><a href="https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/10/changes-to-express-entry-for-high-wage-occupations.html">Gobierno de Canadá</a></li>
+      <li class="tile"><strong>3 meses</strong><span>Espera máxima de la RAMQ para quienes llegan de otro país.</span><a href="https://www.ramq.gouv.qc.ca/en/definition/waiting-period">RAMQ <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+      <li class="tile"><strong>3,1 %</strong><span>Porcentaje base del TAL para el arriendo en 2026, frente a 4,5 % en 2025.</span><a href="https://www.tal.gouv.qc.ca/en/renewal-of-the-lease-and-fixing-of-rent/applicable-percentages-to-the-criteria-for-the-fixing-of-rent">Tribunal administratif du logement <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+      <li class="tile"><strong>150 / 140</strong><span>Tope de puntos del nuevo factor de Express Entry, sin o con pareja acompañante.</span><a href="https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/10/changes-to-express-entry-for-high-wage-occupations.html">Gobierno de Canadá <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
     </ul>
   </section>
 </div>
@@ -208,18 +223,25 @@ $('#nclose').addEventListener('click',function(){news.hidden=true;clearInterval(
 news.addEventListener('mouseenter',function(){clearInterval(timer)});news.addEventListener('mouseleave',auto);
 
 /* sección activa en la navegación */
-var links=$$('.sections a[href^="#"]'),map={};
-links.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)map[t.id]=a});
+var links=$$('.sections a[href^="#"]'),lock=0,tick=false;
+function setOn(l){links.forEach(function(x){x.classList.toggle('on',x===l)})}
+function update(){tick=false;if(Date.now()<lock)return;
+  if(scrollY<260){setOn(links[0]);return}
+  var hit=[];for(var i=1;i<links.length;i++){var t=document.getElementById(links[i].getAttribute('href').slice(1));
+    if(t){var r=t.getBoundingClientRect();if(r.top<=innerHeight*.22&&r.bottom>innerHeight*.12)hit.push(links[i])}}
+  var cur=links.filter(function(x){return x.classList.contains('on')})[0];
+  setOn(hit.indexOf(cur)>-1?cur:(hit[0]||null))}
+function queue(){if(!tick){tick=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
+links.forEach(function(l){l.addEventListener('click',function(){lock=Date.now()+1400;setOn(l);setTimeout(update,1500)})});
+update();
 if('IntersectionObserver' in window){
-  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on')});var a=map[e.target.id];if(a&&e.target.id!=='inicio')a.classList.add('on')}});top()},{rootMargin:'-10% 0px -80% 0px'});
-  Object.keys(map).forEach(function(id){spy.observe(document.getElementById(id))});
   /* revelado al hacer scroll */
-  var rvs=$$('.block,.facts li,.lead,.latest .item,.demo');rvs.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms'});
+  var rvs=$$('.tile,.lead,.latest .item,.demo,#aprende,#glosario');rvs.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms'});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
   rvs.forEach(function(el){io.observe(el)});
 }
-function top(){if(scrollY<260){links.forEach(function(l){l.classList.remove('on')});if(links[0])links[0].classList.add('on')}}
-addEventListener('scroll',top,{passive:true});top();
+$$('.tile').forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 var bar=$('#bar');
 addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')'},{passive:true});
 })();
