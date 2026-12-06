@@ -533,3 +533,17 @@ footer .legal a:hover{color:var(--ink);text-decoration-color:var(--red)}
 .legal-page h2{margin-top:2rem}
 .related{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
 .related ul{margin-left:1.2rem}
+@media (max-width:600px){
+  .tbl thead{position:absolute;left:-999px}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{margin-bottom:.9rem;border:1px solid var(--line)}
+  .tbl td{border:0;border-bottom:1px solid var(--line)}
+  .tbl td:last-child{border-bottom:0}
+  .tbl td::before{content:attr(data-l);display:block;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag.ok{color:#9B0C23}
+@media (prefers-color-scheme:dark){
+  .tag.ok{color:var(--red)}
+  .sit button[aria-pressed=true],.seg button[aria-pressed=true],.chips button[aria-pressed=true]{color:#0A1626}
+}
