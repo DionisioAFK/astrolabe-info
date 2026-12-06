@@ -13,130 +13,123 @@
 <body>
 <div id="bar" aria-hidden="true"></div>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#">Astrolabe Info</a>
-    <nav aria-label="Principal">
-      <a href="#temas">Temas</a>
-      <a href="#metodo">Cómo trabajamos</a>
-      <a href="#aprende">Aprende</a>
-      <a href="#glosario">Glosario</a>
-      <a href="#proximas">Próximas guías</a>
-    </nav>
-  </div>
-</header>
+<div class="topbar"><div class="wrap">
+  <span id="hoy">Canadá y Quebec</span>
+  <span>Información general con fuentes oficiales. No es asesoría legal.</span>
+</div></div>
 
-<main>
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Canadá cambia. Aquí te decimos qué significa para ti.</h1>
-      <p class="lede">Noticias migratorias, vida cotidiana y economía en Canadá y Quebec, explicadas en español claro y con la fuente oficial a la vista.</p>
-      <div class="sit" role="group" aria-labelledby="sl">
-        <p id="sl">¿Cuál es tu situación? Elige y te mostramos primero lo que te toca.</p>
-        <button type="button" data-s="emigrar" aria-pressed="false">Quiero emigrar a Canadá</button>
-        <button type="button" data-s="trabajo" aria-pressed="false">Tengo o busco empleo allá</button>
-        <button type="button" data-s="vivo" aria-pressed="false">Ya vivo en Canadá o Quebec</button>
-        <button type="button" data-s="dinero" aria-pressed="false">Me preocupan arriendo y costos</button>
-      </div>
-      <p class="sres" id="sres" aria-live="polite"></p>
+<header class="mast"><div class="wrap">
+  <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle cx="50" cy="50" r="46" stroke-width="3"/><circle cx="50" cy="50" r="34" stroke-width="1.5"/>
+    <path d="M50 12 L56 50 L50 88 L44 50 Z" fill="var(--red)" stroke="none"/><line x1="12" y1="50" x2="88" y2="50" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="5" fill="var(--paper)" stroke-width="2"/>
+  </svg>
+  <div><a class="brand" href="index.html">Astrolabe Info</a><p>Canadá y Quebec, en español claro</p></div>
+</div></header>
+
+<nav class="sections" aria-label="Secciones"><div class="wrap">
+  <a href="#inicio">Inicio</a><a href="#inmigracion">Inmigración</a><a href="#quebec">Vivir en Quebec</a>
+  <a href="#dinero">Dinero y vivienda</a><a href="#datos">Datos clave</a><a href="#aprende">Aprende</a><a href="#glosario">Glosario</a>
+</div></nav>
+
+<main id="inicio">
+<div class="wrap">
+  <div class="front">
+    <article class="lead">
+      <a class="cover" href="guias/entrada-expres-3-noviembre-2026.html" aria-hidden="true" tabindex="-1">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="48" stroke-width="1"/><circle cx="50" cy="50" r="36" stroke-width="1"/><circle cx="50" cy="50" r="22" stroke-width="1"/><line x1="2" y1="50" x2="98" y2="50" stroke-width="1"/><line x1="50" y1="2" x2="50" y2="98" stroke-width="1"/></svg>
+        <b>150 · 140</b>
+      </a>
+      <span class="k">Inmigración</span>
+      <h2><a href="guias/entrada-expres-3-noviembre-2026.html">Express Entry: qué cambió el 3 de noviembre de 2026</a></h2>
+      <p>Un nuevo factor de Integración al Mercado Laboral suma puntos por experiencia en Canadá u ofertas de empleo en ocupaciones de salario alto, y las ofertas calificadas ya no necesitan LMIA.</p>
+      <p class="when">Revisado el 6 de diciembre de 2026 · Fuente: gobierno de Canadá</p>
+    </article>
+
+    <aside class="latest" aria-label="Lo último">
+      <h3>Lo último</h3>
+      <div class="item" data-for="emigrar trabajo"><span class="k">Inmigración</span><a href="guias/entrada-expres-3-noviembre-2026.html">Express Entry: qué cambió el 3 de noviembre</a><span class="tag ok">Disponible</span></div>
+      <div class="item" data-for="emigrar vivo"><span class="k">Vivir en Quebec</span><a href="guias/primer-mes-quebec.html">Tu primer mes en Quebec: ruta y preguntas frecuentes</a><span class="tag ok">Disponible</span></div>
+      <div class="item soon" data-for="emigrar trabajo"><span class="k">Inmigración</span><a>Nuevas tarifas migratorias: qué subió</a><span class="tag">En preparación</span></div>
+      <div class="item soon" data-for="vivo dinero"><span class="k">Dinero y vivienda</span><a>Por qué sube el arriendo y qué derechos tienes</a><span class="tag">En preparación</span></div>
+    </aside>
+  </div>
+
+  <div class="picker">
+    <div class="sit" role="group" aria-labelledby="sl">
+      <p id="sl">¿Cuál es tu situación? Elige y resaltamos lo que te toca.</p>
+      <button type="button" data-s="emigrar" aria-pressed="false">Quiero emigrar a Canadá</button>
+      <button type="button" data-s="trabajo" aria-pressed="false">Tengo o busco empleo allá</button>
+      <button type="button" data-s="vivo" aria-pressed="false">Ya vivo en Canadá o Quebec</button>
+      <button type="button" data-s="dinero" aria-pressed="false">Me preocupan arriendo y costos</button>
     </div>
-
-    <svg class="astro" viewBox="0 0 600 600" role="img" aria-labelledby="at">
-      <title id="at">Ilustración de un astrolabio, el instrumento con el que se orientaban los navegantes</title>
-      <g fill="none" stroke="currentColor">
-        <circle cx="300" cy="300" r="292" stroke-width="1.5"/>
-        <circle cx="300" cy="300" r="272" stroke-width="10" stroke-dasharray="1.6 8.174" opacity=".55"/>
-        <circle cx="300" cy="300" r="250" stroke-width="1"/>
-        <circle cx="300" cy="300" r="214" stroke-width="1" opacity=".6"/>
-        <circle cx="300" cy="300" r="150" stroke-width="1" opacity=".6"/>
-        <circle cx="300" cy="300" r="86" stroke-width="1" opacity=".6"/>
-        <circle cx="300" cy="372" r="150" stroke-width="1" opacity=".35"/>
-        <circle cx="300" cy="352" r="110" stroke-width="1" opacity=".35"/>
-        <circle cx="300" cy="334" r="72" stroke-width="1" opacity=".35"/>
-        <line x1="300" y1="50" x2="300" y2="550" stroke-width="1" opacity=".5"/>
-        <line x1="50" y1="300" x2="550" y2="300" stroke-width="1" opacity=".5"/>
-      </g>
-      <g class="rete" fill="none" stroke-width="2">
-        <circle class="b" cx="300" cy="300" r="196" opacity=".9"/>
-        <path class="b" d="M300 104 C 420 150, 470 230, 440 330 C 410 420, 330 470, 240 440 C 160 410, 130 340, 150 260 C 170 180, 230 120, 300 104" stroke-width="1.2" opacity=".7"/>
-        <path class="b" d="M300 104 L312 150 L300 140 L288 150 Z M452 300 L408 312 L418 300 L408 288 Z M300 496 L288 450 L300 460 L312 450 Z M148 300 L192 288 L182 300 L192 312 Z" fill="var(--brass)" stroke="none"/>
-        <path class="b" d="M410 168 l7 14 l-14 0 Z M190 168 l7 14 l-14 0 Z M410 432 l7 -14 l-14 0 Z M190 432 l7 -14 l-14 0 Z" fill="var(--brass)" stroke="none"/>
-      </g>
-      <g class="alidade">
-        <line x1="40" y1="460" x2="560" y2="140" stroke="currentColor" stroke-width="2"/>
-        <circle cx="40" cy="460" r="6" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
-        <circle cx="560" cy="140" r="6" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
-      </g>
-      <circle cx="300" cy="300" r="9" fill="var(--brass)"/>
-      <circle cx="300" cy="300" r="3" fill="var(--paper)"/>
-    </svg>
+    <p class="sres" id="sres" aria-live="polite"></p>
   </div>
+
+  <section class="block" id="inmigracion">
+    <h3><a href="#inmigracion">Inmigración</a></h3>
+    <div class="grid">
+      <p class="lead-p">Entrada Exprés, permisos de trabajo y estudio, plazos y tarifas. Qué cambió, a quién afecta y qué conviene revisar, siempre con el enlace a la página oficial.</p>
+      <div>
+        <div class="item" data-for="emigrar trabajo"><a href="guias/entrada-expres-3-noviembre-2026.html">Express Entry: qué cambió el 3 de noviembre de 2026</a><span class="tag ok">Disponible</span></div>
+        <div class="item soon" data-for="emigrar trabajo"><a>Nuevas tarifas migratorias</a><span class="tag">En preparación</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="quebec">
+    <h3><a href="#quebec">Vivir en Quebec</a></h3>
+    <div class="grid">
+      <p class="lead-p">Seguro de salud, número de seguro social, banco, francés gratis y vivienda: la vida de todos los días, paso a paso.</p>
+      <div>
+        <div class="item" data-for="emigrar vivo"><a href="guias/primer-mes-quebec.html">Tu primer mes en Quebec: ruta y preguntas frecuentes</a><span class="tag ok">Disponible</span></div>
+        <div class="item soon" data-for="emigrar vivo"><a>Cursos de francés gratuitos: cómo inscribirte</a><span class="tag">En preparación</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="dinero">
+    <h3><a href="#dinero">Dinero y vivienda</a></h3>
+    <div class="grid">
+      <p class="lead-p">Alzas de arriendo, costo de vida y noticias económicas del día, con el porqué detrás de cada cifra.</p>
+      <div>
+        <div class="item soon" data-for="vivo dinero"><a>Aumento de arriendo en Quebec: cómo responder</a><span class="tag">En preparación</span></div>
+        <div class="item soon" data-for="vivo dinero"><a>Cómo construir historial de crédito desde cero</a><span class="tag">En preparación</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" id="datos">
+    <h3>Datos clave, con su fuente</h3>
+    <ul>
+      <li><strong>3 meses</strong><span>Espera máxima de la RAMQ para quienes llegan de otro país.</span><a href="https://www.ramq.gouv.qc.ca/en/definition/waiting-period">RAMQ</a></li>
+      <li><strong>3,1 %</strong><span>Porcentaje base del TAL para el arriendo en 2026, frente a 4,5 % en 2025.</span><a href="https://www.tal.gouv.qc.ca/en/renewal-of-the-lease-and-fixing-of-rent/applicable-percentages-to-the-criteria-for-the-fixing-of-rent">Tribunal administratif du logement</a></li>
+      <li><strong>150 / 140</strong><span>Tope de puntos del nuevo factor de Express Entry, sin o con pareja acompañante.</span><a href="https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/10/changes-to-express-entry-for-high-wage-occupations.html">Gobierno de Canadá</a></li>
+    </ul>
+  </section>
 </div>
 
-<section id="temas">
-  <div class="wrap">
-    <h2>Tres temas, un mismo criterio</h2>
-    <p class="intro">Empezamos por lo que más pesa en las decisiones de quien llega y de quien ya vive aquí.</p>
-    <ul class="topics">
-      <li>
-        <h3>Inmigración</h3>
-        <p>Cambios en Entrada Exprés, permisos de trabajo y estudio, plazos y tarifas. Qué cambió, a quién afecta y qué conviene revisar.</p>
-      </li>
-      <li>
-        <h3>Vivir en Quebec</h3>
-        <p>Idioma, salud, trámites, transporte y la vida de todos los días en la provincia, para que el primer año sea menos confuso.</p>
-      </li>
-      <li>
-        <h3>Dinero y arriendo</h3>
-        <p>Alzas de arriendo, costo de vida y noticias económicas del día, con el porqué detrás de cada cifra.</p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section id="metodo">
-  <div class="wrap">
-    <h2>Cómo trabajamos</h2>
-    <p class="intro">Una decisión migratoria o económica se toma con datos correctos. Por eso cada artículo cumple lo mismo.</p>
-    <dl class="method">
+<div class="tools">
+<div class="wrap">
+  <section class="block" id="aprende">
+    <div class="lesson">
       <div>
-        <dt>Fuente oficial</dt>
-        <dd>Enlazamos al sitio del gobierno de Canadá o de Quebec. Si una información viene de otro medio, lo decimos.</dd>
+        <h2>Aprende en un minuto cómo se ve un cambio real</h2>
+        <p class="intro">El 3 de noviembre de 2026, Express Entry sumó un factor nuevo al puntaje. Cambia la respuesta y mira qué se mueve.</p>
       </div>
-      <div>
-        <dt>Fecha de revisión</dt>
-        <dd>Cada guía muestra cuándo se revisó por última vez. Las reglas cambian, y una guía vieja puede inducir al error.</dd>
+      <div class="demo">
+        <p class="q" id="q">¿Tendrías cónyuge o pareja de hecho acompañándote?</p>
+        <div class="seg" role="group" aria-labelledby="q">
+          <button type="button" data-v="140" aria-pressed="false">Sí</button>
+          <button type="button" data-v="150" aria-pressed="true">No</button>
+        </div>
+        <p class="big"><span id="n">150</span> puntos como máximo</p>
+        <div class="meter" aria-hidden="true"><i id="m"></i></div>
+        <p class="note">Es el tope del factor Integración al Mercado Laboral. Lo que sumas de verdad depende de tu caso. <a href="guias/entrada-expres-3-noviembre-2026.html">Lee la guía completa</a>.</p>
       </div>
-      <div>
-        <dt>Qué significa para ti</dt>
-        <dd>Después del dato, la explicación: a quién afecta, qué cambia en la práctica y qué pasos conviene considerar.</dd>
-      </div>
-    </dl>
-  </div>
-</section>
-
-<section id="aprende">
-  <div class="wrap lesson">
-    <div>
-      <h2>Aprende en un minuto cómo se ve un cambio real</h2>
-      <p class="intro">El 3 de noviembre de 2026, Express Entry sumó un factor nuevo al puntaje. Cambia la respuesta y mira qué se mueve.</p>
     </div>
-    <div class="demo">
-      <p class="q" id="q">¿Tendrías cónyuge o pareja de hecho acompañándote?</p>
-      <div class="seg" role="group" aria-labelledby="q">
-        <button type="button" data-v="140" aria-pressed="false">Sí</button>
-        <button type="button" data-v="150" aria-pressed="true">No</button>
-      </div>
-      <p class="big"><span id="n">150</span> puntos como máximo</p>
-      <div class="meter" aria-hidden="true"><i id="m"></i></div>
-      <p class="note">Es el tope del factor Integración al Mercado Laboral, que premia la experiencia de trabajo en Canadá o una oferta de empleo calificada en una ocupación de salario alto. Lo que sumas de verdad depende de tu caso. <a href="guias/entrada-expres-3-noviembre-2026.html">Lee la guía completa</a>.</p>
-    </div>
-  </div>
-</section>
-
-<section id="glosario">
-  <div class="wrap">
+  </section>
+  <section class="block" id="glosario">
     <h2>Palabras que verás por todas partes</h2>
     <p class="intro">Toca una para ver qué significa, sin jerga.</p>
     <div class="gl">
@@ -144,54 +137,39 @@
       <details><summary>CRS</summary><p>Sistema de Clasificación Integral. Es el puntaje que ordena a los candidatos del grupo de Express Entry; quienes tienen más puntos suelen recibir invitaciones en las rondas.</p></details>
       <details><summary>LMIA</summary><p>Evaluación de Impacto en el Mercado Laboral. En muchos casos el empleador la necesita para contratar a un trabajador extranjero. Desde el 3 de noviembre de 2026 ya no se exige para que una oferta calificada sume puntos en Express Entry.</p></details>
       <details><summary>IRCC</summary><p>Inmigración, Refugiados y Ciudadanía de Canadá, el ministerio federal que gestiona inmigración, refugio y ciudadanía.</p></details>
+      <details><summary>RAMQ</summary><p>Régie de l'assurance maladie du Québec, el organismo que administra el seguro de salud público de la provincia.</p></details>
+      <details><summary>TAL</summary><p>Tribunal administratif du logement, el tribunal de Quebec que resuelve disputas de arriendo, como los aumentos que el inquilino rechaza.</p></details>
     </div>
-  </div>
-</section>
-
-<section id="proximas">
-  <div class="wrap">
-    <h2>Próximas guías</h2>
-    <p class="intro">Estamos preparando las primeras publicaciones. Estas son las que vienen.</p>
-    <ul class="queue">
-      <li data-for="emigrar trabajo"><a href="guias/entrada-expres-3-noviembre-2026.html">Express Entry: qué cambió el 3 de noviembre de 2026</a> <span>Disponible</span></li>
-      <li data-for="emigrar trabajo">Nuevas tarifas migratorias: qué subió y cómo revisar el monto correcto <span>En preparación</span></li>
-      <li data-for="emigrar vivo"><a href="guias/primer-mes-quebec.html">Tu primer mes en Quebec: salud, SIN, banco, francés y arriendo</a> <span>Disponible</span></li>
-      <li data-for="vivo dinero">Por qué sube el arriendo y qué derechos tienes como inquilino <span>En preparación</span></li>
-    </ul>
-  </div>
-</section>
+  </section>
+</div>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#">Astrolabe Info</a>
+    <a class="brand" href="index.html">Astrolabe Info</a>
     <p>Astrolabe Info ofrece información general y no constituye asesoría legal ni migratoria. No estamos afiliados al gobierno de Canadá ni al de Quebec. Para tu caso particular, consulta a un abogado o a un consultor de inmigración regulado.</p>
   </div>
 </footer>
 
 <script>
 (function(){
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const names={emigrar:'quieres emigrar a Canadá',trabajo:'tienes o buscas empleo allá',vivo:'ya vives en Canadá o Quebec',dinero:'te preocupan el arriendo y los costos'};
-$$('.sit button').forEach(b=>b.addEventListener('click',()=>{
-  const on=b.getAttribute('aria-pressed')==='true',s=on?'':b.dataset.s;
-  $$('.sit button').forEach(x=>x.setAttribute('aria-pressed',String(x===b&&!on)));
-  $$('.queue li').forEach(li=>li.classList.toggle('off',!!s&&!li.dataset.for.includes(s)));
-  $('#sres').textContent=s?'Mostramos primero las guías para quien '+names[s]+'. Las demás siguen disponibles.':'';
-  if(s)$('#proximas').scrollIntoView({behavior:rm?'auto':'smooth'});
-}));
-$$('.seg button').forEach(b=>b.addEventListener('click',()=>{
-  $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{$('#hoy').textContent=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){}
+var names={emigrar:'quieres emigrar a Canadá',trabajo:'tienes o buscas empleo allá',vivo:'ya vives en Canadá o Quebec',dinero:'te preocupan el arriendo y los costos'};
+$$('.sit button').forEach(function(b){b.addEventListener('click',function(){
+  var on=b.getAttribute('aria-pressed')==='true',s=on?'':b.dataset.s;
+  $$('.sit button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b&&!on))});
+  $$('.item').forEach(function(it){it.classList.toggle('off',!!s&&it.dataset.for.indexOf(s)<0)});
+  $('#sres').textContent=s?'Resaltamos lo que importa si '+names[s]+'. Lo demás sigue disponible.':'';
+})});
+$$('.seg button').forEach(function(b){b.addEventListener('click',function(){
+  $$('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
   $('#n').textContent=b.dataset.v;$('#m').style.width=(b.dataset.v/150*100)+'%';
-}));
-const rete=$('.rete'),ali=$('.alidade'),bar=$('#bar');let t=0;
-function draw(){t=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
-  bar.style.transform='scaleX('+(max>0?y/max:0)+')';
-  if(!rm&&rete.style.animation==='none'){rete.style.transform='rotate('+y*.07+'deg)';ali.style.transform='rotate('+(-y*.04)+'deg)';}}
-rete.addEventListener('animationend',()=>{rete.style.animation='none';},{once:true});
-ali.addEventListener('animationend',()=>{ali.style.animation='none';},{once:true});
-addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(draw)},{passive:true});draw();
+})});
+var bar=$('#bar');
+addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')'},{passive:true});
 })();
 </script>
 </body>
