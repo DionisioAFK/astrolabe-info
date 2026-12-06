@@ -355,3 +355,4 @@ header{border-bottom:1px solid var(--hair)}
 }
 @media (max-width:640px){.topbar span:last-child{display:none}}
 .card{border-top-color:var(--blue)}.card.q{border-top-color:var(--red)}
+.block,.facts,#aprende,#glosario{scroll-margin-top:4.5rem}
