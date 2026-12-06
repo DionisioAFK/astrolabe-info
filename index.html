@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
@@ -16,6 +17,16 @@
 <div class="topbar"><div class="wrap">
   <span id="hoy">Canadá y Quebec</span>
   <span>Información general con fuentes oficiales. No es asesoría legal.</span>
+</div></div>
+
+<div class="news" id="news" role="region" aria-label="Novedades"><div class="wrap">
+  <span class="dot" aria-hidden="true"></span><span class="lab" id="nlab">Novedad</span>
+  <a class="txt" id="ntxt" href="guias/entrada-expres-3-noviembre-2026.html">Express Entry: desde el 3 de noviembre las ofertas calificadas ya no necesitan LMIA <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+  <div class="ctl" id="nctl" hidden>
+    <button type="button" id="nprev" aria-label="Novedad anterior"><svg class="i" aria-hidden="true"><use href="icons.svg#chevron-left"/></svg></button>
+    <button type="button" id="nnext" aria-label="Novedad siguiente"><svg class="i" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></button>
+    <button type="button" id="nclose" aria-label="Cerrar novedades"><svg class="i" aria-hidden="true"><use href="icons.svg#x"/></svg></button>
+  </div>
 </div></div>
 
 <header class="mast"><div class="wrap">
@@ -28,8 +39,14 @@
 </div></header>
 
 <nav class="sections" aria-label="Secciones"><div class="wrap">
-  <a href="#inicio">Inicio</a><a href="#inmigracion">Inmigración</a><a href="#quebec">Vivir en Quebec</a>
-  <a href="#dinero">Dinero y vivienda</a><a href="#datos">Datos clave</a><a href="#aprende">Aprende</a><a href="#glosario">Glosario</a><a href="ayuda-gratuita.html" class="hot">Ayuda gratuita</a>
+  <a href="#inicio">Inicio</a>
+  <a href="#inmigracion"><svg class="i" aria-hidden="true"><use href="icons.svg#globe"/></svg> Inmigración</a>
+  <a href="#quebec"><svg class="i" aria-hidden="true"><use href="icons.svg#map-pin"/></svg> Vivir en Quebec</a>
+  <a href="#dinero"><svg class="i" aria-hidden="true"><use href="icons.svg#banknote"/></svg> Dinero y vivienda</a>
+  <a href="#datos">Datos clave</a>
+  <a href="#aprende"><svg class="i" aria-hidden="true"><use href="icons.svg#book-open"/></svg> Aprende</a>
+  <a href="#glosario">Glosario</a>
+  <a href="ayuda-gratuita.html" class="hot"><svg class="i" aria-hidden="true"><use href="icons.svg#life-buoy"/></svg> Ayuda gratuita</a>
 </div></nav>
 
 <main id="inicio">
@@ -68,7 +85,7 @@
   </div>
 
   <section class="block" id="inmigracion">
-    <h3><a href="#inmigracion">Inmigración</a></h3>
+    <h3><a href="#inmigracion"><span class="chip "><svg class="i" aria-hidden="true"><use href="icons.svg#globe"/></svg></span>Inmigración</a></h3>
     <div class="grid">
       <p class="lead-p">Entrada Exprés, permisos de trabajo y estudio, plazos y tarifas. Qué cambió, a quién afecta y qué conviene revisar, siempre con el enlace a la página oficial.</p>
       <div>
@@ -79,7 +96,7 @@
   </section>
 
   <section class="block" id="quebec">
-    <h3><a href="#quebec">Vivir en Quebec</a></h3>
+    <h3><a href="#quebec"><span class="chip "><svg class="i" aria-hidden="true"><use href="icons.svg#map-pin"/></svg></span>Vivir en Quebec</a></h3>
     <div class="grid">
       <p class="lead-p">Seguro de salud, número de seguro social, banco, francés gratis y vivienda: la vida de todos los días, paso a paso.</p>
       <div>
@@ -90,7 +107,7 @@
   </section>
 
   <section class="block" id="dinero">
-    <h3><a href="#dinero">Dinero y vivienda</a></h3>
+    <h3><a href="#dinero"><span class="chip red"><svg class="i" aria-hidden="true"><use href="icons.svg#banknote"/></svg></span>Dinero y vivienda</a></h3>
     <div class="grid">
       <p class="lead-p">Alzas de arriendo, costo de vida y noticias económicas del día, con el porqué detrás de cada cifra.</p>
       <div>
@@ -169,6 +186,40 @@ $$('.seg button').forEach(function(b){b.addEventListener('click',function(){
   $$('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
   $('#n').textContent=b.dataset.v;$('#m').style.width=(b.dataset.v/150*100)+'%';
 })});
+
+/* franja de novedades: lee novedades.json; si falla, queda el texto de respaldo */
+var news=$('#news'),ntxt=$('#ntxt'),nlab=$('#nlab'),nctl=$('#nctl'),items=[],cur=0,timer;
+try{if(sessionStorage.getItem('astrolabe-news-off')==='1')news.hidden=true}catch(e){}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function show(i,anim){
+  if(!items.length)return;cur=(i+items.length)%items.length;var it=items[cur];
+  nlab.textContent=it.etiqueta||'Novedad';ntxt.href=it.url;
+  ntxt.innerHTML=esc(it.titulo)+' <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg>';
+  if(anim&&!rm){ntxt.classList.remove('sw');void ntxt.offsetWidth;ntxt.classList.add('sw')}
+}
+function auto(){clearInterval(timer);if(rm||items.length<2)return;timer=setInterval(function(){show(cur+1,true)},7000)}
+if(window.fetch){fetch('novedades.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){
+  items=(d.items||[]).filter(function(x){return x&&x.titulo&&x.url});if(!items.length)return;
+  show(0);if(items.length>1){nctl.hidden=false}else{nctl.hidden=false;$('#nprev').hidden=$('#nnext').hidden=true}
+  auto()}).catch(function(){nctl.hidden=false;$('#nprev').hidden=$('#nnext').hidden=true})}
+$('#nprev').addEventListener('click',function(){show(cur-1,true);auto()});
+$('#nnext').addEventListener('click',function(){show(cur+1,true);auto()});
+$('#nclose').addEventListener('click',function(){news.hidden=true;clearInterval(timer);try{sessionStorage.setItem('astrolabe-news-off','1')}catch(e){}});
+news.addEventListener('mouseenter',function(){clearInterval(timer)});news.addEventListener('mouseleave',auto);
+
+/* sección activa en la navegación */
+var links=$$('.sections a[href^="#"]'),map={};
+links.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)map[t.id]=a});
+if('IntersectionObserver' in window){
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on')});var a=map[e.target.id];if(a&&e.target.id!=='inicio')a.classList.add('on')}})},{rootMargin:'-35% 0px -55% 0px'});
+  Object.keys(map).forEach(function(id){spy.observe(document.getElementById(id))});
+  /* revelado al hacer scroll */
+  var rvs=$$('.block,.facts li,.lead,.latest .item,.demo');rvs.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+  rvs.forEach(function(el){io.observe(el)});
+}
+function top(){if(scrollY<260){links.forEach(function(l){l.classList.remove('on')});if(links[0])links[0].classList.add('on')}}
+addEventListener('scroll',top,{passive:true});top();
 var bar=$('#bar');
 addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')'},{passive:true});
 })();
