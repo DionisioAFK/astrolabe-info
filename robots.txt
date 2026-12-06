@@ -1,0 +1,6 @@
+# Astrolabe Info
+User-agent: *
+Allow: /
+Disallow: /borradores/
+
+Sitemap: https://dionisioafk.github.io/astrolabe-info/sitemap.xml
