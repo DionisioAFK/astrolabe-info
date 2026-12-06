@@ -3,9 +3,9 @@
 Verificador de Astrolabe Info. Solo usa Python estándar (sin instalar nada).
 
 Uso (desde la carpeta del proyecto):
-    python3 herramientas/verificar.py            # revisión completa local
-    python3 herramientas/verificar.py --publicar # además exige que no queden [PENDIENTE] ni borradores enlazados
-    python3 herramientas/verificar.py --externos # además comprueba los enlaces externos (necesita internet)
+    python3 _herramientas/verificar.py            # revisión completa local
+    python3 _herramientas/verificar.py --publicar # además exige que no queden [PENDIENTE] ni borradores enlazados
+    python3 _herramientas/verificar.py --externos # además comprueba los enlaces externos (necesita internet)
 
 Sale con código 0 si todo está bien y 1 si hay errores.
 """
@@ -62,11 +62,11 @@ class P(HTMLParser):
         if s.in_title: s.title+=d
         if not s._script: s.text.append(d)
 
-paginas=sorted(glob.glob('*.html')+glob.glob('guias/*.html')+glob.glob('borradores/*.html'))
+paginas=sorted(glob.glob('*.html')+glob.glob('guias/*.html')+glob.glob('_borradores/*.html'))
 datos={}
 for f in paginas:
     src=open(f,encoding='utf-8').read(); p=P(); p.feed(src); datos[f]=(p,src)
-    borrador=f.startswith('borradores/')
+    borrador=f.startswith('_borradores/')
     if p.lang!='es': err(f,'falta lang="es"')
     if not p.viewport: err(f,'falta meta viewport')
     if p.h1!=1: err(f,f'debe tener exactamente un h1 (tiene {p.h1})')
@@ -126,8 +126,8 @@ if os.path.exists('sitemap.xml'):
         rel=l.split('astrolabe-info/',1)[-1] if 'astrolabe-info/' in l else urlparse(l).path.lstrip('/')
         rel=rel or 'index.html'
         if not os.path.exists(rel): err('sitemap.xml','apunta a una página que no existe: '+l)
-        if rel.startswith('borradores/'): err('sitemap.xml','incluye un borrador: '+l)
-    publicas=[f for f in paginas if not f.startswith('borradores/') and f!='404.html']
+        if rel.startswith('_borradores/'): err('sitemap.xml','incluye un borrador: '+l)
+    publicas=[f for f in paginas if not f.startswith('_borradores/') and f!='404.html']
     for f in publicas:
         u=f if f!='index.html' else ''
         if not any(l.endswith('/'+u) or (u=='' and l.endswith('/')) for l in locs): aviso('sitemap.xml','falta la página: '+f)
