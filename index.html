@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div id="bar" aria-hidden="true"></div>
 
 <header>
   <div class="wrap">
@@ -18,6 +19,8 @@
     <nav aria-label="Principal">
       <a href="#temas">Temas</a>
       <a href="#metodo">Cómo trabajamos</a>
+      <a href="#aprende">Aprende</a>
+      <a href="#glosario">Glosario</a>
       <a href="#proximas">Próximas guías</a>
     </nav>
   </div>
@@ -29,7 +32,14 @@
     <div>
       <h1>Canadá cambia. Aquí te decimos qué significa para ti.</h1>
       <p class="lede">Noticias migratorias, vida cotidiana y economía en Canadá y Quebec, explicadas en español claro y con la fuente oficial a la vista.</p>
-      <a class="cta" href="#proximas">Ver las próximas guías</a>
+      <div class="sit" role="group" aria-labelledby="sl">
+        <p id="sl">¿Cuál es tu situación? Elige y te mostramos primero lo que te toca.</p>
+        <button type="button" data-s="emigrar" aria-pressed="false">Quiero emigrar a Canadá</button>
+        <button type="button" data-s="trabajo" aria-pressed="false">Tengo o busco empleo allá</button>
+        <button type="button" data-s="vivo" aria-pressed="false">Ya vivo en Canadá o Quebec</button>
+        <button type="button" data-s="dinero" aria-pressed="false">Me preocupan arriendo y costos</button>
+      </div>
+      <p class="sres" id="sres" aria-live="polite"></p>
     </div>
 
     <svg class="astro" viewBox="0 0 600 600" role="img" aria-labelledby="at">
@@ -106,15 +116,47 @@
   </div>
 </section>
 
+<section id="aprende">
+  <div class="wrap lesson">
+    <div>
+      <h2>Aprende en un minuto cómo se ve un cambio real</h2>
+      <p class="intro">El 3 de noviembre de 2026, Express Entry sumó un factor nuevo al puntaje. Cambia la respuesta y mira qué se mueve.</p>
+    </div>
+    <div class="demo">
+      <p class="q" id="q">¿Tendrías cónyuge o pareja de hecho acompañándote?</p>
+      <div class="seg" role="group" aria-labelledby="q">
+        <button type="button" data-v="140" aria-pressed="false">Sí</button>
+        <button type="button" data-v="150" aria-pressed="true">No</button>
+      </div>
+      <p class="big"><span id="n">150</span> puntos como máximo</p>
+      <div class="meter" aria-hidden="true"><i id="m"></i></div>
+      <p class="note">Es el tope del factor Integración al Mercado Laboral, que premia la experiencia de trabajo en Canadá o una oferta de empleo calificada en una ocupación de salario alto. Lo que sumas de verdad depende de tu caso. <a href="guias/entrada-expres-3-noviembre-2026.html">Lee la guía completa</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="glosario">
+  <div class="wrap">
+    <h2>Palabras que verás por todas partes</h2>
+    <p class="intro">Toca una para ver qué significa, sin jerga.</p>
+    <div class="gl">
+      <details><summary>Express Entry</summary><p>El sistema en línea con el que Canadá gestiona las solicitudes de residencia permanente de ciertos trabajadores calificados.</p></details>
+      <details><summary>CRS</summary><p>Sistema de Clasificación Integral. Es el puntaje que ordena a los candidatos del grupo de Express Entry; quienes tienen más puntos suelen recibir invitaciones en las rondas.</p></details>
+      <details><summary>LMIA</summary><p>Evaluación de Impacto en el Mercado Laboral. En muchos casos el empleador la necesita para contratar a un trabajador extranjero. Desde el 3 de noviembre de 2026 ya no se exige para que una oferta calificada sume puntos en Express Entry.</p></details>
+      <details><summary>IRCC</summary><p>Inmigración, Refugiados y Ciudadanía de Canadá, el ministerio federal que gestiona inmigración, refugio y ciudadanía.</p></details>
+    </div>
+  </div>
+</section>
+
 <section id="proximas">
   <div class="wrap">
     <h2>Próximas guías</h2>
     <p class="intro">Estamos preparando las primeras publicaciones. Estas son las que vienen.</p>
     <ul class="queue">
-      <li><a href="guias/entrada-expres-3-noviembre-2026.html">Express Entry: qué cambió el 3 de noviembre de 2026</a> <span>Disponible</span></li>
-      <li>Nuevas tarifas migratorias: qué subió y cómo revisar el monto correcto <span>En preparación</span></li>
-      <li>Tu primer mes en Quebec: banco, teléfono, salud y arriendo <span>En preparación</span></li>
-      <li>Por qué sube el arriendo y qué derechos tienes como inquilino <span>En preparación</span></li>
+      <li data-for="emigrar trabajo"><a href="guias/entrada-expres-3-noviembre-2026.html">Express Entry: qué cambió el 3 de noviembre de 2026</a> <span>Disponible</span></li>
+      <li data-for="emigrar trabajo">Nuevas tarifas migratorias: qué subió y cómo revisar el monto correcto <span>En preparación</span></li>
+      <li data-for="emigrar vivo">Tu primer mes en Quebec: banco, teléfono, salud y arriendo <span>En preparación</span></li>
+      <li data-for="vivo dinero">Por qué sube el arriendo y qué derechos tienes como inquilino <span>En preparación</span></li>
     </ul>
   </div>
 </section>
@@ -127,5 +169,30 @@
   </div>
 </footer>
 
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const names={emigrar:'quieres emigrar a Canadá',trabajo:'tienes o buscas empleo allá',vivo:'ya vives en Canadá o Quebec',dinero:'te preocupan el arriendo y los costos'};
+$$('.sit button').forEach(b=>b.addEventListener('click',()=>{
+  const on=b.getAttribute('aria-pressed')==='true',s=on?'':b.dataset.s;
+  $$('.sit button').forEach(x=>x.setAttribute('aria-pressed',String(x===b&&!on)));
+  $$('.queue li').forEach(li=>li.classList.toggle('off',!!s&&!li.dataset.for.includes(s)));
+  $('#sres').textContent=s?'Mostramos primero las guías para quien '+names[s]+'. Las demás siguen disponibles.':'';
+  if(s)$('#proximas').scrollIntoView({behavior:rm?'auto':'smooth'});
+}));
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  $('#n').textContent=b.dataset.v;$('#m').style.width=(b.dataset.v/150*100)+'%';
+}));
+const rete=$('.rete'),ali=$('.alidade'),bar=$('#bar');let t=0;
+function draw(){t=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?y/max:0)+')';
+  if(!rm&&rete.style.animation==='none'){rete.style.transform='rotate('+y*.07+'deg)';ali.style.transform='rotate('+(-y*.04)+'deg)';}}
+rete.addEventListener('animationend',()=>{rete.style.animation='none';},{once:true});
+ali.addEventListener('animationend',()=>{ali.style.animation='none';},{once:true});
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(draw)},{passive:true});draw();
+})();
+</script>
 </body>
 </html>

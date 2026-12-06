@@ -80,3 +80,32 @@ footer .brand{font-size:1.5rem}
 .src a{color:var(--ink);text-decoration-color:var(--brass);text-underline-offset:3px}
 .back{display:inline-block;margin-bottom:1.6rem;color:var(--muted);text-decoration:none;font-size:.95rem}
 .back:hover{color:var(--ink)}
+
+#bar{position:fixed;inset:0 0 auto 0;height:3px;background:var(--brass);transform:scaleX(0);transform-origin:left;z-index:20}
+.sit{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.6rem;max-width:36rem}
+.sit p{flex-basis:100%;font-size:.95rem;color:var(--muted);margin-bottom:.2rem}
+.sit button,.seg button{font:500 .95rem var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);padding:.7rem 1.1rem;border-radius:2px;cursor:pointer}
+.sit button:hover,.seg button:hover{border-color:var(--brass)}
+.sit button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sres{margin-top:1rem;min-height:1.6em;font-size:.95rem;color:var(--brass);font-weight:600}
+.queue li{transition:opacity .35s}.queue li.off{opacity:.3}
+.queue a{text-decoration-color:var(--brass);text-underline-offset:3px}
+.lesson{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.demo{background:var(--mist);padding:2rem;border-left:3px solid var(--brass)}
+.demo .q{font:400 1.45rem/1.25 var(--serif)}
+.seg{display:flex;gap:.6rem;margin:1.1rem 0 1.6rem}
+.big{font:400 1.2rem var(--serif);color:var(--muted)}
+.big span{font-size:clamp(4rem,9vw,6.5rem);line-height:1;color:var(--ink);margin-right:.4rem}
+.meter{height:6px;background:var(--line);margin:.8rem 0 1.4rem}
+.meter i{display:block;height:100%;width:100%;background:var(--brass);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.note{font-size:.95rem;color:var(--muted)}.note a{color:var(--ink)}
+.gl{margin-top:2rem;max-width:44rem}
+.gl details{border-top:1px solid var(--line);padding:1rem 0}
+.gl details:last-child{border-bottom:1px solid var(--line)}
+.gl summary{cursor:pointer;font:400 1.6rem/1.2 var(--serif);list-style:none;display:flex;justify-content:space-between}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary::after{content:"+";color:var(--brass);transition:transform .3s}
+.gl details[open] summary::after{transform:rotate(45deg)}
+.gl details p{margin-top:.7rem;color:var(--muted);max-width:38rem}
+@media (max-width:820px){.lesson{grid-template-columns:1fr;gap:1.6rem}.demo{padding:1.4rem}}
+@media (prefers-reduced-motion:reduce){.meter i,.queue li{transition:none}}
