@@ -1,6 +1,10 @@
 /* Movimiento y color 3D. Solo se activa si el visitante no pidió reducir animaciones. */
 :root{--c1:#E11D3F;--c2:#7C3AED;--c3:#2563EB;--c4:#06B6D4;--c5:#F59E0B;--sp:0;--prog:0}
-@media (prefers-color-scheme:dark){:root{--c1:#FF4D6A;--c2:#A78BFA;--c3:#60A5FA;--c4:#22D3EE;--c5:#FBBF24}}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--c1:#FF4D6A;--c2:#A78BFA;--c3:#60A5FA;--c4:#22D3EE;--c5:#FBBF24}
+}
+:root[data-theme="dark"]{--c1:#FF4D6A;--c2:#A78BFA;--c3:#60A5FA;--c4:#22D3EE;--c5:#FBBF24}
+
 
 /* Barra de progreso de lectura (decorativa) */
 .mo-prog{position:fixed;inset:0 0 auto 0;height:4px;z-index:60;pointer-events:none;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4));transform-origin:0 50%;transform:scaleX(var(--prog))}
@@ -65,7 +69,7 @@
   .facts li:nth-child(3){border-left-color:var(--c5)}
   .ruta li{transition:transform .35s var(--ease,ease),box-shadow .35s var(--ease,ease)}
   .ruta li:hover{transform:translateY(-6px) rotateX(4deg);box-shadow:var(--sh-md)}
-  .btn.primary{background-image:linear-gradient(110deg,var(--c1),var(--c2));color:#fff}
+  :root .btn.primary{background-color:#B4123A;background-image:linear-gradient(110deg,#C8102E,#6D28D9);color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.mo-prog,.orb{display:none}}
 @media (max-width:700px){.orb{opacity:.3}}

@@ -1,7 +1,7 @@
 /* Movimiento 3D al desplazarse. Mejora progresiva: sin JS o con "reducir movimiento" la página se ve igual, solo sin animación. */
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce)return;
+  if(reduce||document.documentElement.getAttribute('data-motion')==='off')return;
   var root=document.documentElement,doc=document;
 
   // Barra de progreso
