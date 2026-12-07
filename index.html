@@ -78,8 +78,8 @@
     <h1 id="h1">Lo que cambia en Canadá, explicado <em>sin ruido.</em></h1>
     <p class="sub">Cambios migratorios, vida diaria y dinero. Cada guía lleva su fuente oficial y la fecha de revisión.</p>
     <div class="cta-row">
-      <a class="btn primary" href="#portada">Leer lo último <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
-      <a class="btn ghost" href="ayuda-gratuita.html"><svg class="i" aria-hidden="true"><use href="icons.svg#life-buoy"/></svg> Ayuda gratuita</a>
+      <a class="btn primary" href="#portada" data-paisaje="inmig">Leer lo último <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+      <a class="btn ghost" href="ayuda-gratuita.html" data-paisaje="ayuda"><svg class="i" aria-hidden="true"><use href="icons.svg#life-buoy"/></svg> Ayuda gratuita</a>
     </div>
   </div>
 </section>
@@ -110,16 +110,16 @@
   <div class="picker">
     <div class="sit" role="group" aria-labelledby="sl">
       <p id="sl">¿Cuál es tu situación? Elige y resaltamos lo que te toca.</p>
-      <button type="button" data-s="emigrar" aria-pressed="false">Quiero emigrar a Canadá</button>
-      <button type="button" data-s="trabajo" aria-pressed="false">Tengo o busco empleo allá</button>
-      <button type="button" data-s="vivo" aria-pressed="false">Ya vivo en Canadá o Quebec</button>
-      <button type="button" data-s="dinero" aria-pressed="false">Me preocupan arriendo y costos</button>
+      <button type="button" data-s="emigrar" aria-pressed="false" data-paisaje="inmig">Quiero emigrar a Canadá</button>
+      <button type="button" data-s="trabajo" aria-pressed="false" data-paisaje="datos2">Tengo o busco empleo allá</button>
+      <button type="button" data-s="vivo" aria-pressed="false" data-paisaje="quebec">Ya vivo en Canadá o Quebec</button>
+      <button type="button" data-s="dinero" aria-pressed="false" data-paisaje="dinero">Me preocupan arriendo y costos</button>
     </div>
     <p class="sres" id="sres" aria-live="polite"></p>
   </div>
 
   <section class="bento" aria-label="Temas">
-    <article class="tile span7" id="inmigracion">
+    <article class="tile span7" id="inmigracion" data-paisaje="inmig">
       <span class="chip"><svg class="i" aria-hidden="true"><use href="icons.svg#globe"/></svg></span>
       <h3>Inmigración</h3>
       <p>Entrada Exprés, permisos de trabajo y estudio, plazos y tarifas. Qué cambió, a quién afecta y qué conviene revisar, siempre con el enlace a la página oficial.</p>
@@ -128,7 +128,7 @@
         <div class="item soon" data-for="emigrar trabajo"><a>Nuevas tarifas migratorias</a><span class="tag">En preparación</span></div>
       </div>
     </article>
-    <article class="tile span5" id="quebec">
+    <article class="tile span5" id="quebec" data-paisaje="quebec">
       <span class="chip"><svg class="i" aria-hidden="true"><use href="icons.svg#map-pin"/></svg></span>
       <h3>Vivir en Quebec</h3>
       <p>Seguro de salud, número de seguro social, banco, francés gratis y vivienda, paso a paso.</p>
@@ -137,7 +137,7 @@
         <div class="item soon" data-for="emigrar vivo"><a>Cursos de francés gratuitos: cómo inscribirte</a><span class="tag">En preparación</span></div>
       </div>
     </article>
-    <article class="tile span5" id="dinero">
+    <article class="tile span5" id="dinero" data-paisaje="dinero">
       <span class="chip red"><svg class="i" aria-hidden="true"><use href="icons.svg#banknote"/></svg></span>
       <h3>Dinero y vivienda</h3>
       <p>Alzas de arriendo, costo de vida y el porqué detrás de cada cifra.</p>
@@ -146,7 +146,7 @@
         <div class="item soon" data-for="vivo dinero"><a>Cómo construir historial de crédito desde cero</a><span class="tag">En preparación</span></div>
       </div>
     </article>
-    <article class="tile span7 dark" id="ayuda">
+    <article class="tile span7 dark" id="ayuda" data-paisaje="ayuda">
       <span class="chip red"><svg class="i" aria-hidden="true"><use href="icons.svg#life-buoy"/></svg></span>
       <h3>Ayuda gratuita para recién llegados</h3>
       <p>Servicios del gobierno y de organizaciones comunitarias que no cuestan nada, y cómo evitar a falsos consultores.</p>
@@ -159,10 +159,10 @@
     <h2 id="ruta-t">Cómo usar Astrolabe en cuatro pasos</h2>
     <p class="intro">Así sacas el máximo de cada guía, sin perderte en la burocracia.</p>
     <ol>
-      <li><h3>Entiende el cambio</h3><p>Lee la guía del tema. Cada una explica qué cambió y a quién afecta, en lenguaje simple.</p></li>
-      <li><h3>Mira la fuente oficial</h3><p>Todas las guías enlazan la página del gobierno y muestran la fecha de revisión.</p></li>
-      <li><h3>Compáralo con tu caso</h3><p>Usa el selector de situación y las demos para ver qué te toca a ti.</p></li>
-      <li><h3>Pide ayuda gratuita</h3><p>Si dudas, el directorio de ayuda reúne servicios sin costo y cómo evitar fraudes.</p></li>
+      <li data-paisaje="inmig"><h3>Entiende el cambio</h3><p>Lee la guía del tema. Cada una explica qué cambió y a quién afecta, en lenguaje simple.</p></li>
+      <li data-paisaje="datos2"><h3>Mira la fuente oficial</h3><p>Todas las guías enlazan la página del gobierno y muestran la fecha de revisión.</p></li>
+      <li data-paisaje="quebec"><h3>Compáralo con tu caso</h3><p>Usa el selector de situación y las demos para ver qué te toca a ti.</p></li>
+      <li data-paisaje="ayuda"><h3>Pide ayuda gratuita</h3><p>Si dudas, el directorio de ayuda reúne servicios sin costo y cómo evitar fraudes.</p></li>
     </ol>
   </section>
 
@@ -170,7 +170,7 @@
     <h2 id="juega-t">Juega y aprende</h2>
     <p class="intro">Gira el cubo con el ratón o el dedo y pon a prueba lo que sabes. Todo ocurre en tu navegador y no se guarda nada.</p>
     <div class="juega-grid">
-      <div class="cubo-caja">
+      <div class="cubo-caja" data-paisaje="dunas">
         <div class="cubo-esc" aria-hidden="true"><div id="cubo"><div class="cara">Inmigración</div><div class="cara">Vivir en Quebec</div><div class="cara">Dinero y vivienda</div><div class="cara">Ayuda gratuita</div><div class="cara">Glosario</div><div class="cara">Datos clave</div></div></div>
         <div class="cubo-ctl"><button type="button" data-cubo="izq">Girar ←</button><button type="button" data-cubo="der">Girar →</button><button type="button" data-cubo="arr">Subir</button><button type="button" data-cubo="aba">Bajar</button></div>
         <p class="cubo-nota">Los seis temas del sitio. Sus enlaces están en las tarjetas de arriba.</p>
@@ -178,11 +178,11 @@
       <div id="juego">
         <h3 class="sr">¿Mito o realidad?</h3>
         <div class="cartas">
-          <div class="carta" data-r="mito"><div class="int"><div class="frente"><span class="k">Vivienda en Quebec</span><p class="q">Si tu arrendador te propone subir el arriendo y no respondes, no pasa nada.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es un mito. En Quebec, no responder cuenta como aceptar el aumento. Si no estás de acuerdo, tienes que responder; la guía explica tus tres opciones.</p><a href="guias/primer-mes-quebec.html">Ver la guía del primer mes</a></div></div></div>
-          <div class="carta" data-r="realidad"><div class="int"><div class="frente"><span class="k">Inmigración</span><p class="q">Desde el 3 de noviembre de 2026, una oferta de empleo calificada puede sumar puntos en Express Entry sin LMIA.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es real. Las ofertas calificadas ya no necesitan LMIA para sumar puntos en el nuevo factor de Express Entry.</p><a href="guias/entrada-expres-3-noviembre-2026.html">Ver la guía de Express Entry</a></div></div></div>
-          <div class="carta" data-r="mito"><div class="int"><div class="frente"><span class="k">Salud en Quebec</span><p class="q">Si llegas a Quebec desde otro país, la RAMQ te cubre desde el primer día.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es un mito. Puede haber una espera de hasta 3 meses y, mientras tanto, los gastos no se reembolsan. Hay excepciones, como las personas menores de 18 años.</p><a href="guias/primer-mes-quebec.html">Ver la guía del primer mes</a></div></div></div>
-          <div class="carta" data-r="mito"><div class="int"><div class="frente"><span class="k">Cuidado con fraudes</span><p class="q">Hay consultores que pueden garantizarte la residencia permanente.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es un mito. Nadie puede garantizar el resultado porque decide el gobierno. Desconfía de quien lo prometa y revisa el directorio de ayuda gratuita.</p><a href="ayuda-gratuita.html">Ver ayuda gratuita</a></div></div></div>
-          <div class="carta" data-r="realidad"><div class="int"><div class="frente"><span class="k">Ayuda gratuita</span><p class="q">La línea 211 es gratuita y atiende las 24 horas en más de 150 idiomas.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es real, según el directorio de ayuda del sitio. Es un servicio de orientación gratuito; revisa allí los detalles y los otros servicios.</p><a href="ayuda-gratuita.html">Ver ayuda gratuita</a></div></div></div>
+          <div class="carta" data-r="mito"><div class="int"><div class="frente" data-paisaje="dinero"><span class="k">Vivienda en Quebec</span><p class="q">Si tu arrendador te propone subir el arriendo y no respondes, no pasa nada.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es un mito. En Quebec, no responder cuenta como aceptar el aumento. Si no estás de acuerdo, tienes que responder; la guía explica tus tres opciones.</p><a href="guias/primer-mes-quebec.html">Ver la guía del primer mes</a></div></div></div>
+          <div class="carta" data-r="realidad"><div class="int"><div class="frente" data-paisaje="inmig"><span class="k">Inmigración</span><p class="q">Desde el 3 de noviembre de 2026, una oferta de empleo calificada puede sumar puntos en Express Entry sin LMIA.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es real. Las ofertas calificadas ya no necesitan LMIA para sumar puntos en el nuevo factor de Express Entry.</p><a href="guias/entrada-expres-3-noviembre-2026.html">Ver la guía de Express Entry</a></div></div></div>
+          <div class="carta" data-r="mito"><div class="int"><div class="frente" data-paisaje="ayuda"><span class="k">Salud en Quebec</span><p class="q">Si llegas a Quebec desde otro país, la RAMQ te cubre desde el primer día.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es un mito. Puede haber una espera de hasta 3 meses y, mientras tanto, los gastos no se reembolsan. Hay excepciones, como las personas menores de 18 años.</p><a href="guias/primer-mes-quebec.html">Ver la guía del primer mes</a></div></div></div>
+          <div class="carta" data-r="mito"><div class="int"><div class="frente" data-paisaje="noche"><span class="k">Cuidado con fraudes</span><p class="q">Hay consultores que pueden garantizarte la residencia permanente.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es un mito. Nadie puede garantizar el resultado porque decide el gobierno. Desconfía de quien lo prometa y revisa el directorio de ayuda gratuita.</p><a href="ayuda-gratuita.html">Ver ayuda gratuita</a></div></div></div>
+          <div class="carta" data-r="realidad"><div class="int"><div class="frente" data-paisaje="ayuda"><span class="k">Ayuda gratuita</span><p class="q">La línea 211 es gratuita y atiende las 24 horas en más de 150 idiomas.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es real, según el directorio de ayuda del sitio. Es un servicio de orientación gratuito; revisa allí los detalles y los otros servicios.</p><a href="ayuda-gratuita.html">Ver ayuda gratuita</a></div></div></div>
         </div>
         <div class="marcador"><b id="juego-puntos" aria-live="polite">0 de 5 aciertos</b><button type="button" id="juego-reiniciar">Jugar de nuevo</button><span id="juego-fin" hidden aria-live="polite"></span></div>
       </div>
@@ -192,9 +192,9 @@
   <section class="facts" id="datos">
     <h3>Datos clave, con su fuente</h3>
     <ul>
-      <li class="tile"><strong>3 meses</strong><span>Espera máxima de la RAMQ para quienes llegan de otro país.</span><a href="https://www.ramq.gouv.qc.ca/en/definition/waiting-period" rel="noopener noreferrer">RAMQ <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
-      <li class="tile"><strong>3,1 %</strong><span>Porcentaje base del TAL para el arriendo en 2026, frente a 4,5 % en 2025.</span><a href="https://www.tal.gouv.qc.ca/en/renewal-of-the-lease-and-fixing-of-rent/applicable-percentages-to-the-criteria-for-the-fixing-of-rent" rel="noopener noreferrer">Tribunal administratif du logement <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
-      <li class="tile"><strong>150 / 140</strong><span>Tope de puntos del nuevo factor de Express Entry, sin o con pareja acompañante.</span><a href="https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/10/changes-to-express-entry-for-high-wage-occupations.html" rel="noopener noreferrer">Gobierno de Canadá <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+      <li class="tile" data-paisaje="datos1"><strong>3 meses</strong><span>Espera máxima de la RAMQ para quienes llegan de otro país.</span><a href="https://www.ramq.gouv.qc.ca/en/definition/waiting-period" rel="noopener noreferrer">RAMQ <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+      <li class="tile" data-paisaje="datos2"><strong>3,1 %</strong><span>Porcentaje base del TAL para el arriendo en 2026, frente a 4,5 % en 2025.</span><a href="https://www.tal.gouv.qc.ca/en/renewal-of-the-lease-and-fixing-of-rent/applicable-percentages-to-the-criteria-for-the-fixing-of-rent" rel="noopener noreferrer">Tribunal administratif du logement <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+      <li class="tile" data-paisaje="datos3"><strong>150 / 140</strong><span>Tope de puntos del nuevo factor de Express Entry, sin o con pareja acompañante.</span><a href="https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/10/changes-to-express-entry-for-high-wage-occupations.html" rel="noopener noreferrer">Gobierno de Canadá <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
     </ul>
   </section>
 </div>
@@ -207,7 +207,7 @@
         <h2>Aprende en un minuto cómo se ve un cambio real</h2>
         <p class="intro">El 3 de noviembre de 2026, Express Entry sumó un factor nuevo al puntaje. Cambia la respuesta y mira qué se mueve.</p>
       </div>
-      <div class="demo">
+      <div class="demo" data-paisaje="noche">
         <p class="q" id="q">¿Tendrías cónyuge o pareja de hecho acompañándote?</p>
         <div class="seg" role="group" aria-labelledby="q">
           <button type="button" data-v="140" aria-pressed="false">Sí</button>
@@ -254,6 +254,7 @@
 <script src="js/escena.js" defer></script>
 <script src="js/juego.js" defer></script>
 <script src="js/cubo.js" defer></script>
+<script src="js/paisajes.js" defer></script>
 <script src="js/tema.js" defer></script>
 </body>
 </html>
