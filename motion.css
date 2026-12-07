@@ -1,0 +1,71 @@
+/* Movimiento y color 3D. Solo se activa si el visitante no pidió reducir animaciones. */
+:root{--c1:#E11D3F;--c2:#7C3AED;--c3:#2563EB;--c4:#06B6D4;--c5:#F59E0B;--sp:0;--prog:0}
+@media (prefers-color-scheme:dark){:root{--c1:#FF4D6A;--c2:#A78BFA;--c3:#60A5FA;--c4:#22D3EE;--c5:#FBBF24}}
+
+/* Barra de progreso de lectura (decorativa) */
+.mo-prog{position:fixed;inset:0 0 auto 0;height:4px;z-index:60;pointer-events:none;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4));transform-origin:0 50%;transform:scaleX(var(--prog))}
+
+/* Ruta didáctica (siempre visible, también sin JS) */
+.ruta{padding:2.4rem 0 .6rem}
+.ruta h2{font:400 clamp(1.8rem,3.4vw,2.8rem)/1.05 var(--serif);letter-spacing:-.02em}
+.ruta .intro{color:var(--muted);max-width:40rem;margin-top:.5rem}
+.ruta ol{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:paso}
+.ruta li{counter-increment:paso;position:relative;padding:1.3rem 1.2rem 1.2rem;border-radius:var(--r-lg);background:var(--surface,var(--paper));border:1px solid var(--hair);box-shadow:var(--sh-sm);overflow:hidden}
+.ruta li::before{content:counter(paso);display:grid;place-items:center;width:2.4rem;height:2.4rem;margin-bottom:.8rem;border-radius:50%;color:#fff;font:700 1.05rem var(--sans);background:linear-gradient(135deg,var(--n1),var(--n2))}
+.ruta li:nth-child(1){--n1:#E11D3F;--n2:#B4123A}
+.ruta li:nth-child(2){--n1:#7C3AED;--n2:#5B21B6}
+.ruta li:nth-child(3){--n1:#2563EB;--n2:#1E40AF}
+.ruta li:nth-child(4){--n1:#0E7490;--n2:#115E59}
+.ruta li::after{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--n1),var(--n2))}
+.ruta h3{font:600 1.05rem/1.25 var(--sans);margin-bottom:.35rem;color:var(--ink)}
+.ruta p{font-size:.95rem;color:var(--muted)}
+@media (max-width:900px){.ruta ol{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.ruta ol{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Fondo de color que respira */
+  .hero2::before{background:
+    radial-gradient(40% 50% at 18% 25%,color-mix(in srgb,var(--c2) 38%,transparent),transparent 70%),
+    radial-gradient(38% 46% at 82% 30%,color-mix(in srgb,var(--c1) 34%,transparent),transparent 70%),
+    radial-gradient(44% 50% at 55% 85%,color-mix(in srgb,var(--c4) 30%,transparent),transparent 70%),
+    radial-gradient(30% 36% at 90% 85%,color-mix(in srgb,var(--c5) 24%,transparent),transparent 70%);
+    animation:mo-aura 16s ease-in-out infinite alternate;filter:saturate(1.25)}
+  @keyframes mo-aura{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(2%,-3%,0) scale(1.08)}}
+  .hero2 h1 em{background:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Astrolabio 3D: anillos que giran con el desplazamiento */
+  .hero2 .wrap{position:relative;z-index:1}
+  .orb{position:absolute;z-index:-1;top:50%;left:50%;width:min(78vw,640px);aspect-ratio:1;margin:calc(min(78vw,640px)/-2) 0 0 calc(min(78vw,640px)/-2);perspective:1100px;pointer-events:none;opacity:.5}
+  .orb b{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(62deg - var(--sp)*50deg)) rotateZ(calc(var(--sp)*300deg));animation:mo-spin 40s linear infinite}
+  .orb i{position:absolute;border-radius:50%;border:2px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,conic-gradient(var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c1)) border-box;-webkit-mask:none;opacity:.9}
+  .orb i:nth-child(1){inset:0}
+  .orb i:nth-child(2){inset:12%;transform:rotateY(70deg)}
+  .orb i:nth-child(3){inset:24%;transform:rotateX(70deg)}
+  .orb i:nth-child(4){inset:36%;transform:translateZ(40px)}
+  .orb i{background:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c1)) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+  @keyframes mo-spin{to{transform:rotateX(calc(62deg - var(--sp)*50deg)) rotateZ(calc(var(--sp)*300deg + 360deg))}}
+
+  /* Aparición 3D al desplazarse (solo si JS marcó el elemento) */
+  .mo-scene{perspective:1200px}
+  .mo-r{opacity:0;transform:perspective(900px) translate3d(0,36px,-80px) rotateX(16deg);transform-origin:50% 100%;transition:opacity .7s var(--ease,ease),transform .8s var(--ease,ease);transition-delay:calc(var(--d,0)*70ms);will-change:transform,opacity}
+  .mo-r.mo-in{opacity:1;transform:none;will-change:auto}
+  .mo-r.mo-in:hover{transform:none}
+
+  /* Inclinación con el puntero en las tarjetas */
+  .tile.mo-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
+  .tile.mo-tilt:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+
+  /* Color por tema en tarjetas y datos */
+  .tile::before{background:linear-gradient(135deg,var(--c1),var(--c2),var(--c3),var(--c4))!important}
+  #inmigracion .chip{background:linear-gradient(135deg,var(--c3),var(--c2))!important;color:#fff!important}
+  #quebec .chip{background:linear-gradient(135deg,var(--c4),var(--c3))!important;color:#fff!important}
+  #dinero .chip{background:linear-gradient(135deg,var(--c5),var(--c1))!important;color:#fff!important}
+  .facts li{border-left-color:var(--c2)}
+  .facts li:nth-child(2){border-left-color:var(--c4)}
+  .facts li:nth-child(3){border-left-color:var(--c5)}
+  .ruta li{transition:transform .35s var(--ease,ease),box-shadow .35s var(--ease,ease)}
+  .ruta li:hover{transform:translateY(-6px) rotateX(4deg);box-shadow:var(--sh-md)}
+  .btn.primary{background-image:linear-gradient(110deg,var(--c1),var(--c2));color:#fff}
+}
+@media (prefers-reduced-motion:reduce){.mo-prog,.orb{display:none}}
+@media (max-width:700px){.orb{opacity:.3}}
