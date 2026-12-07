@@ -51,3 +51,12 @@ Formulario con evento en línea bloqueado por CSP (se movió a JS); contraste in
 - Borradores actualizados con verificación contra fuentes oficiales (TAL, quebec.ca, FCAC), el 7 de diciembre de 2026. Siguen siendo borradores: revisa la lista «Por verificar» de cada uno antes de publicar.
 - Revisión semanal gratuita programada (domingos, 8:07 p. m., hora de Montréal): solo lee, no cambia nada.
 - Pendiente: Graphify solo tiene indexado otro repositorio (`prueba-graphify`); para usarlo con este sitio hay que conectar y activar `astrolabe-info` desde su configuración.
+
+## Auditoría final (7 de diciembre de 2026, noche)
+**Resultados**: 36 combinaciones de página/tamaño/tema sin errores; axe-core 0 violaciones; sin JavaScript el contenido se lee; a 320 px no hay desbordes (se corrigió el menú de las páginas internas); el teclado muestra el foco en todo y el primer foco es «Saltar al contenido»; una página inexistente devuelve 404; la CSP bloquea de verdad una petición externa de prueba. Los datos de Express Entry (3 de nov. de 2026, 150/140, sin LMIA) se volvieron a confirmar en la página oficial de IRCC.
+**Añadido**: imagen para compartir en redes (`og-image.png`), `SECURITY.md`, revisión automática gratuita en GitHub (`.github/workflows/revision.yml`: corre el verificador en cada cambio y cada lunes) y la herramienta `_herramientas/publicar-borrador.py`, que pasa un borrador a `guias/` y lo agrega al mapa, al sitemap y a las novedades.
+**Lo único que bloquea publicar** (`verificar.py --publicar` lo marca como error): los campos [PENDIENTE] de contacto, privacidad y quiénes somos.
+**Limitaciones que sigo sin poder resolver**:
+- GitHub Pages no permite poner cabeceras de seguridad (por ejemplo contra clickjacking); la CSP por meta cubre el resto. Un dominio con Cloudflare gratuito permitiría añadirlas.
+- No pude revisar los 19 enlaces externos en masa desde mi entorno; confirmé a mano los más importantes. La revisión automática de los lunes no los comprueba tampoco: hazlo con `python3 _herramientas/verificar.py --publicar --externos` en tu computador.
+- Para AdSense hoy hay pocas páginas de contenido propio (2 guías y 1 página de ayuda, más 3 borradores). Es el mayor riesgo de rechazo, más que lo técnico.
