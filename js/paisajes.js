@@ -1,6 +1,6 @@
 /* Mini paisajes de fondo para tarjetas y botones. Cada tema dibuja una escena que tiene que ver con lo que dice el texto. */
 (function(){
-  var els=document.querySelectorAll('[data-paisaje]');if(!els.length)return;
+  var els=document.querySelectorAll('[data-paisaje]');var secs=document.querySelectorAll('[data-fondo]');
   var NS='http://www.w3.org/2000/svg';
   var VIDA={inmig:'montes',datos1:'montes',datos2:'montes',datos3:'dunas',quebec:'ciudad',dinero:'casas',ayuda:'faro',noche:'noche',dunas:'dunas'};
   function rnd(n){var s=n;return function(){s=(s*9301+49297)%233280;return s/233280}}
@@ -53,4 +53,17 @@
     el.insertBefore(s,el.firstChild);
   }
   els.forEach(function(el,i){dibujar(el,i+1)});
+  if(!secs.length)return;
+  // Fondo de página: un paisaje por tema, que cambia con suavidad según la sección que estás leyendo
+  var fondo=document.createElement('div');fondo.className='fondo';fondo.setAttribute('aria-hidden','true');
+  var temas=['inmig','quebec','dinero','ayuda','datos1','datos2','dunas','noche'],capas={};
+  temas.forEach(function(t,i){var c=document.createElement('div');c.className='fondo-c';c.setAttribute('data-paisaje',t);fondo.appendChild(c);dibujar(c,100+i);capas[t]=c});
+  document.body.insertBefore(fondo,document.body.firstChild);
+  var actual=null;function poner(t){if(t===actual||!capas[t])return;if(actual)capas[actual].classList.remove('on');capas[t].classList.add('on');actual=t}
+  poner('inmig');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)poner(e.target.getAttribute('data-fondo'))})},{rootMargin:'-45% 0px -45% 0px'});
+    secs.forEach(function(x){io.observe(x)});
+  }
+  var tick=false;window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){fondo.style.setProperty('--fy',window.pageYOffset);tick=false})}},{passive:true});
 })();

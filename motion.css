@@ -192,3 +192,21 @@
   @keyframes pz-est{from{opacity:.25}to{opacity:.95}}
 }
 :root[data-motion="off"] .pz *{animation:none!important;transition:none!important}
+
+/* ==== Paisaje de fondo de la página (tarjetas limpias encima) ==== */
+.fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--paper)}
+.fondo-c{position:absolute!important;inset:0;opacity:0;transition:opacity 1.2s ease}
+.fondo-c.on{opacity:1}
+.fondo-c .pz{opacity:.55;-webkit-mask-image:none;mask-image:none}
+.fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,color-mix(in srgb,var(--paper) 78%,transparent),color-mix(in srgb,var(--paper) 40%,transparent) 60%,color-mix(in srgb,var(--paper) 22%,transparent))}
+.fondo .pz .l1{transform:translateY(calc(var(--fy,0)*-.012px))}
+.fondo .pz .l2{transform:translateY(calc(var(--fy,0)*-.03px))}
+.fondo .pz .l3{transform:translateY(calc(var(--fy,0)*-.06px))}
+:root[data-motion="off"] .fondo-c{transition:none}
+.fondo-c .pz{height:100%}
+/* Texto que va directamente sobre el paisaje: panel suave para leerlo bien */
+.lead,.latest,.picker,.ruta h2,.ruta .intro,.juega h2,.juega .intro,.facts h3,.block h2,.block .intro{background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:var(--r,12px)}
+.lead,.latest,.picker{padding:1.2rem}
+.ruta h2,.juega h2,.facts h3,.block h2{display:inline-block;padding:.3rem .9rem}
+.ruta .intro,.juega .intro,.block .intro{display:inline-block;padding:.4rem .9rem}
+.tools{background:transparent!important}
