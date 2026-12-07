@@ -44,3 +44,10 @@ El sitio ahora tiene la base técnica, legal y de seguridad que AdSense y los bu
 
 ## Errores que aparecieron y cómo se resolvieron
 Formulario con evento en línea bloqueado por CSP (se movió a JS); contraste insuficiente en etiquetas y botones en modo oscuro (colores corregidos); tabla cortada en móvil (diseño apilado); fuentes en conflicto sobre el 5 % de mejoras en alquiler (texto suavizado y marcado para verificar).
+
+## Añadido después (rama `diseno-3d`, incluye todo lo anterior)
+- Diseño con color y movimiento 3D, paisaje grande ilustrado, cubo 3D de temas, juego «¿Mito o realidad?» y paisajes de fondo que cambian por sección (tarjetas limpias para leer bien).
+- Botón del sol para elegir tema claro/oscuro/automático y movimiento reducido (pensado para personas sensibles a la luz). La política de privacidad ya lo menciona.
+- Borradores actualizados con verificación contra fuentes oficiales (TAL, quebec.ca, FCAC), el 7 de diciembre de 2026. Siguen siendo borradores: revisa la lista «Por verificar» de cada uno antes de publicar.
+- Revisión semanal gratuita programada (domingos, 8:07 p. m., hora de Montréal): solo lee, no cambia nada.
+- Pendiente: Graphify solo tiene indexado otro repositorio (`prueba-graphify`); para usarlo con este sitio hay que conectar y activar `astrolabe-info` desde su configuración.

@@ -3,8 +3,9 @@
 Nada se publica hasta el paso 6. Ve con calma.
 
 1. **Lee** `_informe/INFORME.md` y `_informe/PREGUNTAS.md`.
-2. **Mira los cambios en GitHub**: entra al repo `DionisioAFK/astrolabe-info`, pestaña *Pull requests* → *New pull request* → base `main`, compare `mejoras-nocturnas`. Revisa la lista de archivos (no hace falta entender el código; fíjate que no haya nada raro como claves o contraseñas).
-3. **Pruébalo localmente (opcional)**: descarga el repo, abre `index.html` en tu navegador y navega por las páginas.
+2. **Mira los cambios en GitHub**: entra al repo `DionisioAFK/astrolabe-info`, pestaña *Pull requests* → *New pull request* → base `main`, compare `diseno-3d` (esta rama ya incluye todo lo de `mejoras-nocturnas` más el diseño nuevo). Revisa la lista de archivos (no hace falta entender el código; fíjate que no haya nada raro como claves o contraseñas).
+3. **Mira el diseño**: descomprime el ZIP que te envié en el chat y abre `index.html`, o usa la vista previa del chat. Prueba el botón del sol (tema claro/oscuro y movimiento reducido), el cubo y el juego. Si algo no te gusta, dime antes de publicar.
+   **Pruébalo localmente (opcional)**: descarga el repo, abre `index.html` en tu navegador y navega por las páginas.
 4. **Completa los [PENDIENTE]** en `contacto.html`, `privacidad.html`, `quienes-somos.html` (correo, editor, responsable de privacidad).
 5. **Ejecuta el verificador** en una terminal dentro de la carpeta del proyecto:
    `python3 _herramientas/verificar.py --publicar --externos`
