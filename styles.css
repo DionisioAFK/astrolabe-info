@@ -586,3 +586,6 @@ footer .legal a:hover{color:var(--ink);text-decoration-color:var(--red)}
 :root[data-motion="off"] .mo-r{opacity:1!important;transform:none!important}
 :root[data-motion="off"] .mo-prog,:root[data-motion="off"] .orb{display:none!important}
 @media print{.comodo{display:none}}
+
+/* reflujo a 320 px */
+@media (max-width:480px){header nav{flex-wrap:wrap;row-gap:.2rem}}
