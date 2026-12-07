@@ -83,6 +83,7 @@
     </div>
   </div>
 </section>
+<div class="escena" data-escena="home" data-titulo="Tu viaje empieza aquí" data-sub="Mueve el ratón o desplázate: las capas se mueven a distinta velocidad, como en un paisaje real."></div>
 <div class="wrap">
   <div class="front" id="portada">
     <article class="lead">
@@ -165,6 +166,29 @@
     </ol>
   </section>
 
+  <section class="juega" id="juega" aria-labelledby="juega-t">
+    <h2 id="juega-t">Juega y aprende</h2>
+    <p class="intro">Gira el cubo con el ratón o el dedo y pon a prueba lo que sabes. Todo ocurre en tu navegador y no se guarda nada.</p>
+    <div class="juega-grid">
+      <div class="cubo-caja">
+        <div class="cubo-esc" aria-hidden="true"><div id="cubo"><div class="cara">Inmigración</div><div class="cara">Vivir en Quebec</div><div class="cara">Dinero y vivienda</div><div class="cara">Ayuda gratuita</div><div class="cara">Glosario</div><div class="cara">Datos clave</div></div></div>
+        <div class="cubo-ctl"><button type="button" data-cubo="izq">Girar ←</button><button type="button" data-cubo="der">Girar →</button><button type="button" data-cubo="arr">Subir</button><button type="button" data-cubo="aba">Bajar</button></div>
+        <p class="cubo-nota">Los seis temas del sitio. Sus enlaces están en las tarjetas de arriba.</p>
+      </div>
+      <div id="juego">
+        <h3 class="sr">¿Mito o realidad?</h3>
+        <div class="cartas">
+          <div class="carta" data-r="mito"><div class="int"><div class="frente"><span class="k">Vivienda en Quebec</span><p class="q">Si tu arrendador te propone subir el arriendo y no respondes, no pasa nada.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es un mito. En Quebec, no responder cuenta como aceptar el aumento. Si no estás de acuerdo, tienes que responder; la guía explica tus tres opciones.</p><a href="guias/primer-mes-quebec.html">Ver la guía del primer mes</a></div></div></div>
+          <div class="carta" data-r="realidad"><div class="int"><div class="frente"><span class="k">Inmigración</span><p class="q">Desde el 3 de noviembre de 2026, una oferta de empleo calificada puede sumar puntos en Express Entry sin LMIA.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es real. Las ofertas calificadas ya no necesitan LMIA para sumar puntos en el nuevo factor de Express Entry.</p><a href="guias/entrada-expres-3-noviembre-2026.html">Ver la guía de Express Entry</a></div></div></div>
+          <div class="carta" data-r="mito"><div class="int"><div class="frente"><span class="k">Salud en Quebec</span><p class="q">Si llegas a Quebec desde otro país, la RAMQ te cubre desde el primer día.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es un mito. Puede haber una espera de hasta 3 meses y, mientras tanto, los gastos no se reembolsan. Hay excepciones, como las personas menores de 18 años.</p><a href="guias/primer-mes-quebec.html">Ver la guía del primer mes</a></div></div></div>
+          <div class="carta" data-r="mito"><div class="int"><div class="frente"><span class="k">Cuidado con fraudes</span><p class="q">Hay consultores que pueden garantizarte la residencia permanente.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es un mito. Nadie puede garantizar el resultado porque decide el gobierno. Desconfía de quien lo prometa y revisa el directorio de ayuda gratuita.</p><a href="ayuda-gratuita.html">Ver ayuda gratuita</a></div></div></div>
+          <div class="carta" data-r="realidad"><div class="int"><div class="frente"><span class="k">Ayuda gratuita</span><p class="q">La línea 211 es gratuita y atiende las 24 horas en más de 150 idiomas.</p><div class="opc"><button type="button" data-v="mito">Mito</button><button type="button" data-v="realidad">Realidad</button></div></div><div class="dorso" inert><p><span class="res"></span>Es real, según el directorio de ayuda del sitio. Es un servicio de orientación gratuito; revisa allí los detalles y los otros servicios.</p><a href="ayuda-gratuita.html">Ver ayuda gratuita</a></div></div></div>
+        </div>
+        <div class="marcador"><b id="juego-puntos" aria-live="polite">0 de 5 aciertos</b><button type="button" id="juego-reiniciar">Jugar de nuevo</button><span id="juego-fin" hidden aria-live="polite"></span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="facts" id="datos">
     <h3>Datos clave, con su fuente</h3>
     <ul>
@@ -227,6 +251,9 @@
 
 <script src="js/home.js" defer></script>
 <script src="js/motion.js" defer></script>
+<script src="js/escena.js" defer></script>
+<script src="js/juego.js" defer></script>
+<script src="js/cubo.js" defer></script>
 <script src="js/tema.js" defer></script>
 </body>
 </html>
