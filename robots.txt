@@ -1,0 +1,5 @@
+# Astrolabe Info
+User-agent: *
+Allow: /
+
+Sitemap: https://dionisioafk.github.io/astrolabe-info/sitemap.xml
