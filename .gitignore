@@ -1,0 +1,7 @@
+
+node_modules/
+_pruebas-salida/
+__pycache__/
+*.zip
+.env
+.env.*
